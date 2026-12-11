@@ -41,7 +41,7 @@ spec:
 
           volumeMounts:
             - name: devops
-              mountPath: /var/lib/mysql
+              mountPath: /usr/share/nginx/html/
 
 
       volumes:

@@ -5,7 +5,7 @@ metadata:
   name: mysql
   namespace: default
 spec:
-  serviceName: msqldb
+  serviceName: mysqldb
   replicas: 1
   selector:
     matchLabels:

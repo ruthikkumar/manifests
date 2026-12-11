@@ -5,6 +5,7 @@ metadata:
   name: mysql
   namespace: default
 spec:
+  serviceName: db-svc
   replicas: 1
   selector:
     matchLabels:

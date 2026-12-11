@@ -44,8 +44,8 @@ spec:
               mountPath: /var/lib/mysql
 
 
-          volumes:
-            - name: devops
-              persistentVolumeClaim:
-                 claimName: mypvc
+      volumes:
+        - name: devops
+          persistentVolumeClaim:
+            claimName: mypvc
         

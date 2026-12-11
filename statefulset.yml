@@ -1,0 +1,50 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bankdb
+  template:
+    metadata:
+      labels:
+        app: bankdb
+    spec:
+      containers:
+        - name: dbcont
+          image: ruthikrampalli/k8sphpsecond:dbimage
+          ports:
+            - containerPort: 3306
+
+          #configMap integration
+
+          envFrom:
+            - secretRef:
+                name: bankapp-db-secret
+
+          #Resource Quota
+          
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
+
+          #Volumes
+
+          volumeMounts:
+            - name: devops
+              mountPath: /var/lib/mysql
+
+
+          volumes:
+            - name: devops
+              persistentVolumeClaim:
+                 claimName: mypvc
+        
